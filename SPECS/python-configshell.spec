@@ -5,8 +5,8 @@ Name:           python-configshell
 License:        ASL 2.0
 Summary:        A framework to implement simple but nice CLIs
 Epoch:          1
-Version:        1.1.28
-Release:        7%{?dist}
+Version:        1.1.30
+Release:        1%{?dist}
 URL:            https://github.com/open-iscsi/configshell-fb
 Source:         %{url}/archive/v%{version}/%{oname}-%{version}.tar.gz
 BuildArch:      noarch
@@ -40,6 +40,9 @@ Requires:       python3-pyparsing python3-urwid
 %doc COPYING README.md
 
 %changelog
+* Fri Oct 27 2023 Maurizio Lombardi <mlombard@redhat.com> - 1:1.1.30-1
+- Update to the latest upstream version
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 1:1.1.28-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
