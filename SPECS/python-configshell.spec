@@ -6,9 +6,10 @@ License:        Apache-2.0
 Summary:        A framework to implement simple but nice CLIs
 Epoch:          1
 Version:        1.1.30
-Release:        8%{?dist}
+Release:        9%{?dist}
 URL:            https://github.com/open-iscsi/configshell-fb
 Source:         %{url}/archive/v%{version}/%{oname}-%{version}.tar.gz
+Patch0:         regex.patch
 BuildArch:      noarch
 
 BuildRequires:  python3-devel python3-setuptools
@@ -28,6 +29,7 @@ Requires:       python3-pyparsing python3-urwid
 
 %prep
 %setup -q -n %{oname}-%{version}
+%patch0 -p1
 
 sed -r -i "s/'pyparsing.*'/'pyparsing'/" setup.py
 
@@ -42,6 +44,9 @@ sed -r -i "s/'pyparsing.*'/'pyparsing'/" setup.py
 %doc COPYING README.md
 
 %changelog
+* Fri Oct 24 2025 Maurizio Lombardi <mlombard@redhat.com> - 1:1.1.30-9
+- Fix syntax warning when running in image mode (RHEL-123591)
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 1:1.1.30-8
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
